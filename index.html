@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dr Haseeb World</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  background:linear-gradient(120deg,#0f0c29,#302b63,#24243e);
+  transition:background 2.5s ease;
+  color:#fff;
+}
+
+/* MAIN BOX */
+.container{
+  text-align:center;
+  padding:40px;
+  border-radius:25px;
+  backdrop-filter: blur(8px);
+  background: rgba(255,255,255,0.05);
+  box-shadow:0 0 40px rgba(255,255,255,0.15);
+  z-index:2;
+}
+
+h1{
+  font-size:2.3rem;
+  margin-bottom:40px;
+  text-shadow:0 0 25px rgba(255,255,255,0.7);
+}
+
+/* BUTTONS */
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  position:relative;
+}
+
+button{
+  padding:20px 45px;
+  font-size:1.3rem;
+  border:none;
+  border-radius:60px;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+/* YES */
+#yesBtn{
+  background:linear-gradient(45deg,#ff4ecd,#ffb347);
+  color:#000;
+  box-shadow:0 0 30px #ff4ecd;
+}
+
+/* NO */
+#noBtn{
+  background:#ff2e2e;
+  color:#fff;
+}
+
+/* Angry */
+#angry{
+  font-size:3rem;
+  margin-top:20px;
+  display:none;
+  animation:shake 0.3s infinite;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  50%{transform:translateX(6px)}
+  75%{transform:translateX(-6px)}
+  100%{transform:translateX(0)}
+}
+
+/* YES MODE TEXT */
+.message{
+  font-size:2.1rem;
+  line-height:1.6;
+  max-width:720px;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 15px #fff }
+  to{ text-shadow:0 0 40px #ff4ecd }
+}
+
+/* HEARTS */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:26px;
+  animation:float 7s linear infinite;
+}
+
+@keyframes float{
+  0%{ transform:translateY(0) scale(1); opacity:1 }
+  100%{ transform:translateY(-120vh) scale(1.6); opacity:0 }
+}
+
+/* PROFILE PHOTO */
+.profile{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:95px;
+  height:95px;
+  border-radius:50%;
+  overflow:hidden;
+  border:3px solid rgba(255,255,255,0.6);
+  box-shadow:0 0 30px rgba(255,100,200,0.9);
+  z-index:5;
+}
+
+.profile img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+  <h1>Do you want to be my friend? ✨</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😒</button>
+  </div>
+
+  <div id="angry">😡</div>
+</div>
+
+<!-- PROFILE PHOTO -->
+<div class="profile">
+  <img src="your-photo.jpg" alt="Dr Haseeb">
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const angry = document.getElementById("angry");
+const yesBtn = document.getElementById("yesBtn");
+const main = document.getElementById("main");
+
+noBtn.addEventListener("click", () => {
+  angry.style.display = "block";
+
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 80);
+
+  noBtn.style.position = "fixed";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+/* YES CLICK */
+yesBtn.addEventListener("click", () => {
+  main.innerHTML = `
+    <div class="message">
+      Welcome to <b>Dr. Haseeb’s world</b> ✨<br><br>
+      A place of emotion, elegance and magic —
+      once you enter, the idea of <i>“no”</i> simply dissolves 💖
+    </div>
+  `;
+  startHearts();
+  startBackgroundFlow();
+});
+
+/* HEART EFFECT */
+function startHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(22+Math.random()*25)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),7000);
+  },180);
+}
+
+/* CINEMATIC BACKGROUND COLORS */
+const premiumBackgrounds=[
+  "radial-gradient(circle at top, #ff0080, #1a002b)",
+  "radial-gradient(circle at center, #00c6ff, #00223e)",
+  "radial-gradient(circle at bottom, #f7971e, #2c1b00)",
+  "radial-gradient(circle at center, #8e2de2, #4a00e0)",
+  "radial-gradient(circle at top, #ff512f, #1f0000)"
+];
+
+function startBackgroundFlow(){
+  let i=0;
+  setInterval(()=>{
+    document.body.style.background=premiumBackgrounds[i];
+    i=(i+1)%premiumBackgrounds.length;
+  },3000);
+}
+</script>
+
+</body>
+  </html>
